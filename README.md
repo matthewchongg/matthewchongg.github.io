@@ -1,47 +1,50 @@
-# Matthew // Intelligent Hardware & Autonomous Systems Portfolio
+# Matthew Chong — Personal Portfolio
 
-Live Site: **[https://matthewchongg.github.io](https://matthewchongg.github.io)**
+<p>
+  <a href="https://matthewchongg.github.io"><strong>matthewchongg.github.io ↗</strong></a>
+</p>
 
-An interactive 3D engineering portfolio built for **Matthew** — a Data Science and Artificial Intelligence (`DSAI`) student at the **Hong Kong Polytechnic University (HKPolyU)** building intelligent hardware, autonomous systems, and software architectures.
+[![Deploy to GitHub Pages](https://github.com/matthewchongg/matthewchongg.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/matthewchongg/matthewchongg.github.io/actions/workflows/deploy.yml)
+![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
+
+Source repository for my personal portfolio website. I'm **Matthew Chong**, a Data Science & Artificial Intelligence undergraduate at **The Hong Kong Polytechnic University (HKPolyU)** interested in intelligent hardware, robotics, autonomous systems, and software architecture.
 
 ---
 
-## Key Features
+## Highlights
 
-- **Interactive 3D Industrial Robotic Arm (`.01 // ABOUT ME`)**:
-  - Real-time 2-link analytical Inverse Kinematics (`IK`) + smooth 3D base turret rotation (`Joint 1`) with zero singularity snapping.
-  - High-contrast ceramic white and brushed silver mechanical claw where the exact finger pocket tracks the cursor.
-  - Physical base-pedestal boundary deflection so the claw slides along the base plate without clipping.
-- **Interactive Squishy Physics Block & Physical Red Reset Button (`PHY-01`)**:
-  - Grab, squish, carry, and toss the physics block across the workspace floor.
-  - Touching the **3D Red Reset Button** (with either the block or the claw) when the block is displaced triggers a two-stage **64-voxel ($4 \times 4 \times 4$) pixelation disappearance & appearance animation** returning the block to its home position.
-- **Horizontally Panning 3D Engineered Modules Deck (`.02 // PROJECTS`)**:
-  - Showcases deployed systems (`GA-01 // LoopDay`, `GR-01 // Friendly-Feud`) alongside ongoing hardware & AI lab modules (`WIP-03` through `WIP-08`).
-  - Hovering any module extends an articulated upper robotic arm limb down from the top of the viewport to clamp the card.
-  - Single-line auto-scrolling language/toolchain tags and full specification modal on click.
-- **Direct Uplink & Contact Transmission (`.03 // CONTACT`)**:
-  - Direct links to GitHub (`github.com/matthewchongg`), LinkedIn, and Electronic Mail (`matthew.chong.dev@gmail.com`).
+- **Interactive 3D Robotic Arm** — Real-time analytical 2-link inverse kinematics (`θ1`, `θ2`), smooth 3D base turret yaw, and a cursor-tracking mechanical claw paired with a live telemetry HUD.
+- **Physics Playground (`PHY-01`)** — Grab, squish, and toss the interactive block on the workspace floor, or tap the 3D red reset button to trigger a 64-voxel (`4×4×4`) pixel-reset animation.
+- **Automatic 2D Fallback** — Detects WebGL support and gracefully switches to a vector HUD fallback (`?webgl=0` to preview) behind a React error boundary.
+- **Projects Showcase** — Infinite-loop project deck featuring an articulated overhead clamp on hover and detailed specification modals.
+- **Production Hardening** — Strict Content Security Policy (CSP) injected at build time, input/URL sanitization, SEO & Open Graph metadata, and automated deployment via GitHub Actions.
+
+---
+
+## Featured Projects
+
+| Code | Project | Description | Links |
+| :--- | :--- | :--- | :--- |
+| `GA-01` | **LoopDay** | Google Workspace Add-on using Gemini AI to parse coursework deadlines & class updates from Gmail into Google Calendar. | [Live](https://matthewchongg.github.io/loopday/) · [Repo](https://github.com/matthewchongg/loopday) |
+| `GR-01` | **Friendly-Feud** | Real-time multiplayer Family Feud recreation with flip-boards, buzzer lockout arbitration, and a host control deck. | [Live](https://matthewchongg.github.io/friendly-feud/) · [Repo](https://github.com/matthewchongg/friendly-feud) |
 
 ---
 
 ## Tech Stack
 
-- **Frontend & UI**: React 18, Tailwind CSS, Framer Motion
-- **3D & Physics Simulation**: Three.js, React Three Fiber (`@react-three/fiber`)
-- **Deployment**: Zero-build ES Module Import Map (`index.html`) compatible out-of-the-box with **GitHub Pages**, plus modular Vite source structure under `src/`.
+- **Core**: React 18, TypeScript, Vite
+- **3D & Motion**: Three.js, React Three Fiber, Drei, Framer Motion
+- **Styling**: Tailwind CSS
+- **Deployment**: GitHub Actions → GitHub Pages
 
 ---
 
-## Running Locally
+## Contact
 
-### Option 1: Direct Static Server (No Node.js Required)
-```bash
-python -m http.server 5173
-```
-Then open `http://localhost:5173` in your browser.
-
-### Option 2: Vite Development Server
-```bash
-npm install
-npm run dev
-```
+- **Website**: [matthewchongg.github.io](https://matthewchongg.github.io)
+- **GitHub**: [@matthewchongg](https://github.com/matthewchongg)
+- **Email**: [matthew.chong.dev@gmail.com](mailto:matthew.chong.dev@gmail.com)
