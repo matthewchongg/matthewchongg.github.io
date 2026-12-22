@@ -1,10 +1,9 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useId } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRightIcon } from './Icons';
 
 /**
  * Monochrome LoopDay Calendar Logo with Spinning Sync Arrows Inside
- * Matches the user's attached LoopDay icon in a stark black-and-white hardware theme.
  */
 export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
   return (
@@ -14,7 +13,6 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* Rounded Square Outer Badge */}
       <rect
         x="2"
         y="2"
@@ -25,8 +23,6 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
         stroke="#52525b"
         strokeWidth="2"
       />
-
-      {/* White Calendar Body */}
       <rect
         x="11"
         y="15"
@@ -35,14 +31,10 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
         rx="8"
         fill="#f4f4f5"
       />
-
-      {/* Dark Calendar Top Header Bar */}
       <path
         d="M11 23C11 18.5817 14.5817 15 19 15H45C49.4183 15 53 18.5817 53 23V27H11V23Z"
         fill="#18181b"
       />
-
-      {/* Left & Right Calendar Binding Rings */}
       <rect
         x="20"
         y="9"
@@ -63,15 +55,12 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
         stroke="#18181b"
         strokeWidth="2"
       />
-
-      {/* Spinning Circular Sync Arrows Inside the Calendar Body (centered at 32, 39.5) */}
       <g
         style={{
           transformOrigin: '32px 39.5px',
           animation: 'spin 5s linear infinite',
         }}
       >
-        {/* Top-Right Curved Sync Arrow */}
         <path
           d="M23.5 36.5 A 9.2 9.2 0 0 1 39.2 33.8"
           stroke="#141418"
@@ -80,8 +69,6 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
           fill="none"
         />
         <polygon points="41.8,29.8 42.6,37.2 35.4,35.8" fill="#141418" />
-
-        {/* Bottom-Left Curved Sync Arrow */}
         <path
           d="M40.5 42.5 A 9.2 9.2 0 0 1 24.8 45.2"
           stroke="#141418"
@@ -100,7 +87,11 @@ export function LoopDayMonochromeLogo({ className = 'w-12 h-12' }) {
  * Includes a long upper connecting limb reaching all the way to the top of the section/page
  * so it looks like it is extending directly down from the main robotic arm above.
  */
-export function ExtendedRoboticArmClaw({ isExtended, isClamped }) {
+export function ExtendedRoboticArmClaw({ isExtended = false, isClamped = false }) {
+  const uid = useId();
+  const fadeGradId = `claw-fade-grad-${uid}`;
+  const fadeMaskId = `claw-fade-mask-${uid}`;
+
   return (
     <div className="flex flex-col items-center pointer-events-none select-none">
       <svg
@@ -111,30 +102,50 @@ export function ExtendedRoboticArmClaw({ isExtended, isClamped }) {
         xmlns="http://www.w3.org/2000/svg"
         className="overflow-visible drop-shadow-[0_14px_24px_rgba(0,0,0,0.95)]"
       >
+        <defs>
+          <linearGradient
+            id={fadeGradId}
+            x1="60"
+            y1="-300"
+            x2="60"
+            y2="-100"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="55%" stopColor="#ffffff" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+          </linearGradient>
+          <mask id={fadeMaskId} maskUnits="userSpaceOnUse" x="0" y="-680" width="120" height="600">
+            <rect x="0" y="-680" width="120" height="600" fill={`url(#${fadeGradId})`} />
+          </mask>
+        </defs>
+
         {/* ================================================================
-            UPPER CONNECTING ROBOTIC LIMB EXTENDING TO THE TOP OF THE PAGE
+            UPPER CONNECTING ROBOTIC LIMB WITH SMOOTH TOP FADE
             ================================================================ */}
-        {/* Upper Arm Boom Housing (y = -680 to -115) */}
-        <rect
-          x="48"
-          y="-680"
-          width="24"
-          height="565"
-          fill="#d4d4dc"
-          stroke="#18181b"
-          strokeWidth="1.5"
-        />
-        {/* Recessed Dark Actuator Channel along Upper Boom */}
-        <rect
-          x="56"
-          y="-680"
-          width="8"
-          height="565"
-          fill="#18181b"
-        />
-        {/* Side Hydraulic Conduit Lines */}
-        <line x1="51" y1="-680" x2="51" y2="-115" stroke="#71717a" strokeWidth="1" />
-        <line x1="69" y1="-680" x2="69" y2="-115" stroke="#71717a" strokeWidth="1" />
+        <g mask={`url(#${fadeMaskId})`}>
+          {/* Upper Arm Boom Housing (y = -680 to -115) */}
+          <rect
+            x="48"
+            y="-680"
+            width="24"
+            height="565"
+            fill="#d4d4dc"
+            stroke="#18181b"
+            strokeWidth="1.5"
+          />
+          {/* Recessed Dark Actuator Channel along Upper Boom */}
+          <rect
+            x="56"
+            y="-680"
+            width="8"
+            height="565"
+            fill="#18181b"
+          />
+          {/* Side Hydraulic Conduit Lines */}
+          <line x1="51" y1="-680" x2="51" y2="-115" stroke="#71717a" strokeWidth="1" />
+          <line x1="69" y1="-680" x2="69" y2="-115" stroke="#71717a" strokeWidth="1" />
+        </g>
 
         {/* Articulated Elbow Joint Drum (at y = -110) */}
         <circle
@@ -288,13 +299,12 @@ export default function ProjectCard({
   const glareX = useSpring(useTransform(mouseX, [-0.5, 0.5], [0, 100]), springConfig);
   const glareY = useSpring(useTransform(mouseY, [-0.5, 0.5], [0, 100]), springConfig);
 
-  // Measure horizontal overflow of the single-line language tags so they autoscroll on hover
   useEffect(() => {
     const updateOverflow = () => {
       if (tagsViewportRef.current && tagsContentRef.current) {
         const overflow =
           tagsContentRef.current.scrollWidth - tagsViewportRef.current.clientWidth;
-        setScrollDistance(overflow > 4 ? overflow + 8 : 0);
+        setScrollDistance(Math.max(0, overflow));
       }
     };
     updateOverflow();
@@ -315,7 +325,6 @@ export default function ProjectCard({
   const perspectiveRotateY = (clampedSlot - 1.5) * -8;
 
   return (
-    /* Stationary Hit-Target Wrapper: prevents boundary hover glitching */
     <motion.div
       ref={hitBoxRef}
       animate={{
@@ -346,7 +355,7 @@ export default function ProjectCard({
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
         className="relative w-full pointer-events-none"
       >
-        {/* 1. 3D Perspective Card Container (isolated stacking context so it NEVER occludes the claw!) */}
+        {/* 1. 3D Perspective Card Container */}
         <div className="relative z-10 w-full" style={{ perspective: '1200px' }}>
           <motion.article
             style={{
@@ -359,7 +368,7 @@ export default function ProjectCard({
                 : 'bg-charcoal-900/85 border-white/10 shadow-hardware'
             } backdrop-blur-xl overflow-hidden`}
           >
-            {/* Top Mechanical Grab Latch */}
+            {/* Top Grab Notch */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-2 rounded-b bg-white/25 group-hover:bg-white transition-colors" />
 
             {/* Dynamic Specular Glare */}
@@ -375,12 +384,13 @@ export default function ProjectCard({
             />
 
             <div className="relative z-10 space-y-4 pt-1">
+              {/* Clean Card Status Row without Techy Labels */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="font-mono text-xs text-zinc-400 tracking-widest">
-                  .{project.index} // {project.code}
+                <span className="text-xs text-zinc-300 font-medium">
+                  {project.isTemplate ? 'Project Template' : project.title}
                 </span>
                 <span
-                  className={`font-mono text-[10px] px-2 py-0.5 rounded border uppercase tracking-wider ${
+                  className={`text-[10px] px-2 py-0.5 rounded border uppercase tracking-wider font-mono ${
                     project.isWip
                       ? 'border-zinc-600 bg-zinc-800/80 text-zinc-300'
                       : 'border-white/30 bg-white/10 text-white'
@@ -395,12 +405,12 @@ export default function ProjectCard({
                 {project.id === 'loopday' && (
                   <div className="flex items-center gap-3.5">
                     <LoopDayMonochromeLogo className="w-12 h-12 flex-shrink-0" />
-                    <div className="font-mono text-[10px] text-zinc-300 space-y-1">
-                      <div className="text-white font-semibold tracking-wider">
-                        LOOPDAY // ADDON
+                    <div className="text-[11px] text-zinc-300 space-y-0.5">
+                      <div className="text-white font-semibold tracking-wide">
+                        LOOPDAY
                       </div>
-                      <div className="text-zinc-400">
-                        Your Schedule, on Autopilot
+                      <div className="text-zinc-400 text-[10px]">
+                        AI Academic Assistant
                       </div>
                     </div>
                   </div>
@@ -427,14 +437,14 @@ export default function ProjectCard({
                   </div>
                 )}
 
-                {project.isWip && (
-                  <div className="flex flex-col items-center gap-1.5 font-mono text-center px-4">
-                    <div className="flex items-center gap-1.5 text-[10px] text-zinc-300 border border-white/20 px-2.5 py-1 rounded-full bg-white/[0.04]">
-                      <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                      <span>WORK IN PROGRESS</span>
+                {project.isTemplate && (
+                  <div className="flex flex-col items-center gap-2 text-center px-4">
+                    <div className="flex items-center gap-2 text-xs text-cyan-300 border border-cyan-500/30 px-3 py-1 rounded-full bg-cyan-950/30">
+                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                      <span className="font-medium tracking-wide">WORK IN PROGRESS</span>
                     </div>
-                    <span className="text-[10px] text-zinc-500 tracking-wider">
-                      {project.code} // LAB PROTOTYPE
+                    <span className="text-[11px] text-zinc-400">
+                      Under Active Development
                     </span>
                   </div>
                 )}
@@ -447,63 +457,51 @@ export default function ProjectCard({
                   {project.title}
                 </motion.h3>
                 <motion.p
-                  className="font-mono text-xs text-zinc-400 mt-0.5 truncate"
+                  className="text-xs text-zinc-400 mt-0.5 line-clamp-2"
                 >
                   {project.subtitle}
                 </motion.p>
               </div>
 
-              <p className="text-xs text-zinc-400 leading-relaxed line-clamp-4">
+              <p className="text-xs text-zinc-400 leading-relaxed line-clamp-3">
                 {project.shortDescription}
               </p>
             </div>
 
-            {/* Single-Line Language Tags Bar (Auto-scrolls horizontally on hover if overflowing) */}
-            <div className="relative z-10 pt-4 mt-3 border-t border-white/10 flex items-center justify-between gap-2.5">
+            {/* Clean Non-Clipping Tech Stack & Action Footer */}
+            <div className="relative z-10 pt-3.5 mt-3 border-t border-white/10 flex flex-col gap-2.5">
               <div
                 ref={tagsViewportRef}
-                className="flex-1 min-w-0 overflow-hidden whitespace-nowrap relative"
-                style={{
-                  maskImage:
-                    'linear-gradient(to right, black 82%, transparent 100%)',
-                  WebkitMaskImage:
-                    'linear-gradient(to right, black 82%, transparent 100%)',
-                }}
+                className="flex flex-wrap items-center gap-1.5"
               >
-                <motion.div
-                  ref={tagsContentRef}
-                  animate={{
-                    x: isHovered && scrollDistance > 0 ? -scrollDistance : 0,
-                  }}
-                  transition={{
-                    duration: isHovered ? Math.max(1.8, scrollDistance * 0.022) : 0.4,
-                    ease: 'easeInOut',
-                    repeat: isHovered && scrollDistance > 0 ? Infinity : 0,
-                    repeatType: 'reverse',
-                    repeatDelay: 0.35,
-                  }}
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap pr-3"
-                >
-                  {project.techStack.map((tech) => (
+                <div ref={tagsContentRef} className="contents">
+                  {project.techStack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-zinc-300 border border-white/10 flex-shrink-0"
+                      className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-zinc-300 border border-white/10 whitespace-nowrap"
                     >
                       {tech}
                     </span>
                   ))}
-                </motion.div>
+                  {project.techStack.length > 3 && (
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.03] text-zinc-400 border border-white/10 font-mono">
+                      +{project.techStack.length - 3}
+                    </span>
+                  )}
+                </div>
               </div>
 
-              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-white font-medium flex-shrink-0 whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
-                <span>GRAB MODULE</span>
-                <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </span>
+              <div className="flex items-center justify-end">
+                <span className="inline-flex items-center gap-1 text-xs text-white font-medium whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
+                  <span>{project.isTemplate ? 'VIEW STATUS' : 'EXPLORE'}</span>
+                  <ArrowUpRightIcon className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </div>
           </motion.article>
         </div>
 
-        {/* 2. Extended Robotic Arm Limb + Claw (Rendered AFTER the card at z-50 so it is ALWAYS in front of the box!) */}
+        {/* 2. Extended Robotic Arm Limb + Claw (Desktop hover only) */}
         <motion.div
           initial={{ opacity: 0, y: -120 }}
           animate={{
@@ -511,7 +509,7 @@ export default function ProjectCard({
             y: isHovered ? -54 : -120,
           }}
           transition={{ type: 'spring', stiffness: 270, damping: 24 }}
-          className="absolute top-0 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center"
+          className="hidden sm:flex absolute top-0 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex-col items-center"
         >
           <ExtendedRoboticArmClaw isExtended={isHovered} isClamped={false} />
         </motion.div>

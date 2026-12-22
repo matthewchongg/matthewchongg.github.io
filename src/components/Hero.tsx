@@ -29,7 +29,7 @@ export default function Hero() {
     return isWebGLAvailable();
   });
 
-  const [activeTelemetry, setActiveTelemetry] = useState<{
+  const [activeTelemetry] = useState<{
     theta1: number;
     theta2: number;
     turretDeg: number;
@@ -76,14 +76,6 @@ export default function Hero() {
           ? 'GRIPPED [SQUISHED]'
           : 'FREE [FLOOR PHYSICS]';
       }
-
-      setActiveTelemetry({
-        theta1: data.theta1,
-        theta2: data.theta2,
-        turretDeg: data.turretDeg,
-        endX: data.endX,
-        endY: data.endY,
-      });
     };
   }, []);
 
@@ -116,7 +108,7 @@ export default function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative h-screen min-h-[480px] sm:min-h-[540px] max-h-screen w-full bg-[#050506] overflow-hidden flex flex-col justify-between pt-14 sm:pt-16 select-none"
+      className="relative h-screen min-h-[560px] sm:min-h-[540px] max-h-screen w-full bg-[#050506] overflow-hidden flex flex-col justify-between pt-16 scroll-mt-16 select-none touch-manipulation"
     >
       {/* Background Atmospheric Glow & Hardware Grid */}
       <div className="absolute inset-0 hardware-grid-bg opacity-65 pointer-events-none" />
@@ -237,8 +229,8 @@ export default function Hero() {
         </WebGLErrorBoundary>
       </motion.div>
 
-      {/* Main Hero Text Content (Rendered at z-10 beneath the 3D robotic arm while preserving button clickability) */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-8 md:pt-12 flex-1 flex flex-col justify-between pointer-events-none select-none">
+      {/* Main Hero Text Content (Rendered at z-10 beneath the 3D robotic arm on desktop; scroll cue elevated to z-40 for guaranteed clickability) */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-6 pt-6 sm:pt-8 md:pt-12 flex-1 flex flex-col justify-between pointer-events-none select-none">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
@@ -250,42 +242,36 @@ export default function Hero() {
               scale: heroScale,
               opacity: heroTextOpacity,
             }}
-            className="lg:col-span-6 space-y-5 pointer-events-auto select-none"
+            className="lg:col-span-6 space-y-3.5 sm:space-y-5 pointer-events-auto select-none"
           >
-            <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded border border-white/15 bg-[#101014] font-mono text-xs text-zinc-300">
-              <span className="text-zinc-500">.01 //</span>
-              <span>ABOUT ME</span>
-            </div>
-
             <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
               Hi, I&apos;m Matthew.
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-white/30 pl-5 py-1 bg-gradient-to-r from-white/[0.03] to-transparent">
+            <p className="text-sm sm:text-base lg:text-lg text-zinc-300 font-normal leading-relaxed max-w-xl border-l-2 border-white/30 pl-4 sm:pl-5 py-1 bg-[#050506]/60 sm:bg-gradient-to-r sm:from-white/[0.03] sm:to-transparent rounded-r-lg sm:rounded-none">
               I&apos;m currently a college student pursuing Data Science and Artificial Intelligence at the HK Polytechnic University. I enjoy the process of building intelligent hardware, autonomous systems, and various software architectures.
             </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white text-black font-medium text-sm hover:bg-zinc-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)]"
-              >
-                <RoboticClawIcon className="w-4 h-4" />
-                <span>Explore Projects</span>
-              </a>
-            </div>
           </motion.div>
         </div>
 
         <motion.div
           style={{ opacity: heroTextOpacity, y: leftTextY }}
-          className="pb-6 flex flex-col items-center gap-1.5 font-mono text-[11px] text-zinc-400 tracking-widest uppercase pointer-events-auto select-none"
+          className="relative z-40 pb-4 sm:pb-6 flex flex-col items-center gap-1.5 text-xs text-zinc-400 tracking-wider pointer-events-auto select-none"
         >
           <a
             href="#projects"
-            className="hover:text-white transition-colors flex items-center gap-2"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState(null, '', '#projects');
+              const target = document.getElementById('projects');
+              if (target) {
+                const top = target.getBoundingClientRect().top + window.scrollY - 64;
+                window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+              }
+            }}
+            className="min-h-[44px] px-4 py-2 rounded-full bg-[#050506]/70 backdrop-blur-sm border border-white/10 hover:border-white/30 hover:text-white transition-all flex items-center gap-2 font-medium"
           >
-            <span>SCROLL TO PROJECTS DECK</span>
+            <span>Scroll to Projects</span>
             <span className="text-white animate-bounce">↓</span>
           </a>
         </motion.div>

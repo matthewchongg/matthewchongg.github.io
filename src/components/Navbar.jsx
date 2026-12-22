@@ -3,9 +3,9 @@ import { motion } from 'framer-motion';
 
 export default function Navbar() {
   const navItems = [
-    { index: '.01', label: 'ABOUT ME', href: '#hero' },
-    { index: '.02', label: 'PROJECTS', href: '#projects' },
-    { index: '.03', label: 'CONTACT', href: '#contact' },
+    { label: 'About Me', href: '#hero' },
+    { label: 'Personal Projects', href: '#projects' },
+    { label: 'Contact Me', href: '#contact' },
   ];
 
   return (
@@ -36,15 +36,14 @@ export default function Navbar() {
           </div>
         </a>
 
-        {/* Consistent Section Navigation (.01 ABOUT ME, .02 PROJECTS, .03 CONTACT) */}
-        <nav className="flex items-center gap-2 sm:gap-4 font-mono text-xs tracking-wider">
+        {/* Clean Navigation without Techy Numbers */}
+        <nav className="flex items-center gap-1.5 sm:gap-3 text-xs tracking-wide">
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="px-3.5 py-1.5 rounded-full border border-transparent hover:border-white/15 hover:bg-white/[0.05] text-zinc-400 hover:text-white transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-full border border-transparent hover:border-white/15 hover:bg-white/[0.05] text-zinc-400 hover:text-white transition-all font-medium"
             >
-              <span className="text-zinc-600">{item.index}</span>
               <span>{item.label}</span>
             </a>
           ))}

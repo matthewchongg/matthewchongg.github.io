@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { GitHubIcon, LinkedInIcon, EmailIcon, ArrowUpRightIcon } from './Icons';
+import { sanitizeExternalUrl, sanitizeEmail, stripControlChars } from '../utils/sanitize';
 
 interface SocialLinkProps {
   href: string;
@@ -42,21 +43,24 @@ export default function Contact() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'IDLE' | 'TRANSMITTING' | 'SENT'>('IDLE');
 
-  const linkedInUrl =
-    (import.meta.env.VITE_LINKEDIN_URL as string) ||
-    'https://www.linkedin.com/in/matthewchongg/';
-  const contactEmail =
-    (import.meta.env.VITE_CONTACT_EMAIL as string) ||
-    'matthew.chong.dev@gmail.com';
+  const rawLinkedIn = import.meta.env.VITE_LINKEDIN_URL as string | undefined;
+  const linkedInUrl = rawLinkedIn ? sanitizeExternalUrl(rawLinkedIn, '') : '';
+  const contactEmail = sanitizeEmail(
+    import.meta.env.VITE_CONTACT_EMAIL as string | undefined,
+    'matthew.chong.dev@gmail.com'
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) return;
+    const safeName = stripControlChars(name, 100);
+    const safeEmail = stripControlChars(email, 150);
+    const safeMessage = message.trim().slice(0, 2000);
+    if (!safeName || !safeEmail || !safeMessage) return;
 
     setStatus('TRANSMITTING');
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${safeName}`);
     const body = encodeURIComponent(
-      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`
+      `Name: ${safeName}\nEmail: ${safeEmail}\n\nMessage:\n${safeMessage}`
     );
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 
@@ -72,7 +76,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-[#040405] border-t border-white/10 pt-24 pb-16 px-6 overflow-hidden"
+      className="relative bg-[#040405] border-t border-white/10 pt-24 pb-16 px-5 sm:px-6 overflow-hidden scroll-mt-16"
     >
       {/* Atmospheric Glow */}
       <div
@@ -85,35 +89,15 @@ export default function Contact() {
 
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Column: Structured Contact Info & Channels */}
+          {/* Left Column: Contact Info & Channels */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 tracking-widest uppercase">
-                <span className="text-white font-semibold">.03</span>
-                <span>// COMM_LINK &amp; TRANSMISSION</span>
-              </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                Initiate Uplink
+                Contact Me!
               </h2>
               <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                 Open for collaborations in intelligent hardware, robotics firmware, autonomous systems, and Data Science &amp; AI research at HKPolyU.
               </p>
-            </div>
-
-            {/* Hardware Location & Academic Spec Readout */}
-            <div className="p-5 rounded-xl bg-charcoal-900/60 border border-white/10 space-y-3 font-mono text-xs">
-              <div className="flex justify-between py-1 border-b border-white/[0.07]">
-                <span className="text-zinc-500">INSTITUTION</span>
-                <span className="text-zinc-200">HK Polytechnic University</span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-white/[0.07]">
-                <span className="text-zinc-500">DISCIPLINE</span>
-                <span className="text-zinc-200">Data Science &amp; AI / Hardware</span>
-              </div>
-              <div className="flex justify-between py-1">
-                <span className="text-zinc-500">BASE_COORDINATES</span>
-                <span className="text-white">22.3046° N, 114.1796° E (HKG)</span>
-              </div>
             </div>
 
             {/* Direct Channels */}
@@ -130,13 +114,37 @@ export default function Contact() {
                   <GitHubIcon className="w-5 h-5" />
                 </SocialIconLink>
 
-                <SocialIconLink
-                  href={linkedInUrl}
-                  label="LinkedIn"
-                  handle={linkedInUrl.replace(/^https?:\/\/(www\.)?/, '')}
-                >
-                  <LinkedInIcon className="w-5 h-5" />
-                </SocialIconLink>
+                {linkedInUrl ? (
+                  <SocialIconLink
+                    href={linkedInUrl}
+                    label="LinkedIn"
+                    handle={linkedInUrl.replace(/^https?:\/\/(www\.)?/, '')}
+                  >
+                    <LinkedInIcon className="w-5 h-5" />
+                  </SocialIconLink>
+                ) : (
+                  <div
+                    aria-disabled="true"
+                    className="flex items-center justify-between p-4 rounded-xl bg-charcoal-900/50 border border-white/[0.07] opacity-70 cursor-default select-none"
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-500">
+                        <LinkedInIcon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <div className="font-display text-sm font-medium text-zinc-300">
+                          LinkedIn
+                        </div>
+                        <div className="font-mono text-xs text-zinc-500">
+                          Profile in progress
+                        </div>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-700 bg-zinc-800/70 text-zinc-400">
+                      WIP
+                    </span>
+                  </div>
+                )}
 
                 <SocialIconLink
                   href={`mailto:${contactEmail}`}
@@ -151,11 +159,11 @@ export default function Contact() {
 
           {/* Right Column: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-charcoal-900/80 border border-white/15 shadow-hardware backdrop-blur-xl relative"
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7 p-5 sm:p-8 lg:p-10 rounded-2xl bg-charcoal-900/80 border border-white/15 shadow-hardware backdrop-blur-xl relative"
           >
             {/* Corner Brackets */}
             <span className="absolute top-3 left-3 w-2.5 h-2.5 border-t border-l border-white/40" />
@@ -163,16 +171,16 @@ export default function Contact() {
             <span className="absolute bottom-3 left-3 w-2.5 h-2.5 border-b border-l border-white/40" />
             <span className="absolute bottom-3 right-3 w-2.5 h-2.5 border-b border-r border-white/40" />
 
-            <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/10">
-              <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8 pb-4 border-b border-white/10">
+              <div className="min-w-0">
                 <h3 className="font-display text-xl font-semibold text-white tracking-wide uppercase">
                   Contact Form
                 </h3>
-                <p className="font-mono text-xs text-zinc-500 mt-0.5">
+                <p className="font-mono text-xs text-zinc-500 mt-0.5 break-all">
                   PACKET_TRANSMISSION // {contactEmail}
                 </p>
               </div>
-              <span className="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.06] border border-white/10 text-zinc-300">
+              <span className="font-mono text-[11px] px-2.5 py-1 rounded bg-white/[0.06] border border-white/10 text-zinc-300 shrink-0">
                 {status === 'SENT'
                   ? 'ACK_RECEIVED'
                   : status === 'TRANSMITTING'
@@ -195,6 +203,7 @@ export default function Contact() {
                   name="name"
                   type="text"
                   required
+                  maxLength={100}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Enter your name or organization"
@@ -215,6 +224,7 @@ export default function Contact() {
                   name="email"
                   type="email"
                   required
+                  maxLength={150}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@domain.com"
@@ -235,6 +245,7 @@ export default function Contact() {
                   name="message"
                   rows={4}
                   required
+                  maxLength={2000}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Specify hardware architecture, research inquiry, or project scope..."
@@ -251,7 +262,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'TRANSMITTING'}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-white text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-zinc-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)] disabled:opacity-50 cursor-pointer"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-black font-mono text-xs font-semibold uppercase tracking-widest hover:bg-zinc-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)] disabled:opacity-50 cursor-pointer"
                 >
                   <span>
                     {status === 'SENT'

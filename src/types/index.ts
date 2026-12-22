@@ -11,6 +11,7 @@ export interface Project {
   subtitle: string;
   status: string;
   isWip: boolean;
+  isTemplate?: boolean;
   category: string;
   shortDescription: string;
   fullDescription: string;

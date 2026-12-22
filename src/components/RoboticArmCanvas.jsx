@@ -63,6 +63,7 @@ function IndustrialArmAndBlock({
   mouseScreenRef,
   isMouseDownRef,
   gripToggleRef,
+  isTouchModeRef,
   resetBlockTriggerRef,
   scrollOpenRef,
   telemetryCallbackRef,
@@ -197,6 +198,12 @@ function IndustrialArmAndBlock({
     };
   }, []);
 
+  useEffect(() => {
+    return () => {
+      Object.values(materials).forEach((mat) => mat.dispose());
+    };
+  }, [materials]);
+
   // Check if the block is already resting at its default origin position
   const isBlockAtOrigin = (s) => {
     return (
@@ -236,13 +243,27 @@ function IndustrialArmAndBlock({
       s.releaseGraceTimer = Math.max(0, s.releaseGraceTimer - dt);
     }
 
-    // 1. Convert screen mouse to world coordinates on the working plane Z_PLANE
+    // 1. Responsive camera framing for mobile/portrait vs desktop viewports
+    const aspect = state.size.width / Math.max(state.size.height, 1);
+    const isPortrait = aspect < 0.95;
+    const fovRad = ((state.camera.fov || 38) * Math.PI) / 180;
+    const targetCamZ = isPortrait
+      ? THREE.MathUtils.clamp(1.62 / (Math.tan(fovRad / 2) * Math.max(aspect, 0.35)), 4.6, 9.2)
+      : 4.6;
+    const targetCamY = isPortrait
+      ? THREE.MathUtils.clamp(THREE.MathUtils.lerp(1.14, 0, (aspect - 0.42) / 0.53), 0, 1.14)
+      : 0;
+    state.camera.position.z = THREE.MathUtils.damp(state.camera.position.z, targetCamZ, 12, dt);
+    state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, targetCamY, 12, dt);
+
+    // Convert screen mouse to world coordinates on the working plane Z_PLANE
     const camZ = state.camera.position.z || 4.6;
     const depthScale = (camZ - Z_PLANE) / camZ;
-    const halfW = (viewport.width / 2) * depthScale;
-    const halfH = (viewport.height / 2) * depthScale;
+    const halfH = Math.tan(fovRad / 2) * (camZ - Z_PLANE);
+    const halfW = halfH * aspect;
 
-    // Align the 3D Red Reset Button right underneath the bottom-right of the info box
+    // Align the 3D Red Reset Button right underneath the bottom-right of the info box (or cleanly inside right edge on mobile)
+    let anchoredButton = false;
     if (typeof document !== 'undefined') {
       const anchorEl = document.querySelector('[data-info-panel-anchor="true"]');
       if (anchorEl) {
@@ -250,8 +271,12 @@ function IndustrialArmAndBlock({
         if (rect.width > 0) {
           const boxRightWorld = ((rect.right / window.innerWidth) * 2 - 1) * halfW;
           s.buttonX = THREE.MathUtils.clamp(boxRightWorld - 0.2, 0.98, 1.95);
+          anchoredButton = true;
         }
       }
+    }
+    if (!anchoredButton) {
+      s.buttonX = THREE.MathUtils.clamp(halfW - 0.28, 0.85, 1.48);
     }
 
     // Handle external reset trigger if invoked
@@ -264,13 +289,13 @@ function IndustrialArmAndBlock({
     const ny = -(mouseScreenRef.current.y / window.innerHeight) * 2 + 1;
 
     let cursorWorldX = nx * halfW;
-    let cursorWorldY = ny * halfH;
+    let cursorWorldY = ny * halfH + state.camera.position.y;
 
     const shoulderX = BASE_X;
     const shoulderY = BASE_Y + SHOULDER_OFFSET_Y;
 
     cursorWorldX = THREE.MathUtils.clamp(cursorWorldX, -3.2, 3.2);
-    cursorWorldY = THREE.MathUtils.clamp(cursorWorldY, FLOOR_Y + 0.08, 2.2);
+    cursorWorldY = THREE.MathUtils.clamp(cursorWorldY, FLOOR_Y + 0.08, isPortrait ? 1.1 : 2.2);
 
     // Physical Claw-to-Base Pedestal Collision & Interaction
     // Prevents the claw from clipping into the base cabinet or turret collar
@@ -564,9 +589,13 @@ function IndustrialArmAndBlock({
       if (pixelGridGroupRef.current) pixelGridGroupRef.current.visible = false;
 
       const GRAB_RADIUS = 0.32;
-      if (wantClose && !s.isGrippingBlock && distToBlock < GRAB_RADIUS) {
+      if (wantClose && !s.isGrippingBlock && s.releaseGraceTimer <= 0 && distToBlock < GRAB_RADIUS) {
         s.isGrippingBlock = true;
         s.releaseGraceTimer = 0;
+        // On mobile/touch mode, latch the grip so lifting the finger keeps holding the cube until double-tap
+        if (isTouchModeRef?.current) {
+          gripToggleRef.current = true;
+        }
       } else if (!wantClose && s.isGrippingBlock) {
         s.isGrippingBlock = false;
         s.releaseGraceTimer = 0.35;
@@ -1060,20 +1089,48 @@ export default function RoboticArmCanvas({
   });
   const isMouseDownRef = useRef(false);
   const gripToggleRef = useRef(false);
+  const isTouchModeRef = useRef(false);
   const downTimestampRef = useRef(0);
+  const lastTouchTimeRef = useRef(0);
+  const lastTapTimeRef = useRef(0);
+  const dropCooldownUntilRef = useRef(0);
 
   useEffect(() => {
+    const isMobileViewport = () =>
+      typeof window !== 'undefined' &&
+      (window.innerWidth < 768 || window.matchMedia?.('(pointer: coarse)').matches);
+
     const handleMouseMove = (e) => {
+      if (performance.now() - lastTouchTimeRef.current < 500) return;
       mouseScreenRef.current = { x: e.clientX, y: e.clientY };
     };
     const handleMouseDown = (e) => {
+      if (performance.now() - lastTouchTimeRef.current < 500) return;
       if (e.target.closest('a, button, input, textarea')) return;
+      if (isMobileViewport()) {
+        isTouchModeRef.current = true;
+        const now = performance.now();
+        if (now < dropCooldownUntilRef.current) return;
+        if (gripToggleRef.current) {
+          // Already holding cube on mobile: wait for double-click to drop
+          return;
+        }
+        isMouseDownRef.current = true;
+        downTimestampRef.current = now;
+        return;
+      }
+      isTouchModeRef.current = false;
       isMouseDownRef.current = true;
       downTimestampRef.current = performance.now();
     };
     const handleMouseUp = (e) => {
+      if (performance.now() - lastTouchTimeRef.current < 500) return;
       if (!isMouseDownRef.current) return;
       isMouseDownRef.current = false;
+      if (isMobileViewport()) {
+        // Keep gripToggleRef latched if cube was grabbed; double-click drops it
+        return;
+      }
       const pressDuration = performance.now() - downTimestampRef.current;
       if (pressDuration < 220 && !e.target.closest('a, button, input, textarea')) {
         gripToggleRef.current = !gripToggleRef.current;
@@ -1081,47 +1138,81 @@ export default function RoboticArmCanvas({
         gripToggleRef.current = false;
       }
     };
+    const handleDoubleClick = (e) => {
+      if (!isMobileViewport()) return;
+      if (e.target.closest('a, button, input, textarea')) return;
+      isMouseDownRef.current = false;
+      gripToggleRef.current = false;
+      dropCooldownUntilRef.current = performance.now() + 380;
+    };
 
     const handleTouchMove = (e) => {
+      lastTouchTimeRef.current = performance.now();
+      isTouchModeRef.current = true;
       if (e.touches && e.touches.length > 0) {
         mouseScreenRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }
     };
     const handleTouchStart = (e) => {
+      const now = performance.now();
+      lastTouchTimeRef.current = now;
+      isTouchModeRef.current = true;
       if (e.target.closest('a, button, input, textarea')) return;
       if (e.touches && e.touches.length > 0) {
         mouseScreenRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }
-      isMouseDownRef.current = true;
-      downTimestampRef.current = performance.now();
+
+      // Double-tap detection on mobile drops the cube cleanly
+      if (now - lastTapTimeRef.current < 320) {
+        lastTapTimeRef.current = 0;
+        isMouseDownRef.current = false;
+        gripToggleRef.current = false;
+        dropCooldownUntilRef.current = now + 380;
+        return;
+      }
+      lastTapTimeRef.current = now;
+
+      if (now < dropCooldownUntilRef.current) return;
+
+      // If not already holding the cube, close claw to grab on touch
+      if (!gripToggleRef.current) {
+        isMouseDownRef.current = true;
+        downTimestampRef.current = now;
+      }
     };
     const handleTouchEnd = () => {
+      lastTouchTimeRef.current = performance.now();
+      // Release active finger press, but preserve gripToggleRef so held cube stays gripped until double-tap
       isMouseDownRef.current = false;
-      gripToggleRef.current = false;
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     window.addEventListener('mousedown', handleMouseDown);
     window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('dblclick', handleDoubleClick);
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    window.addEventListener('touchstart', handleTouchStart);
-    window.addEventListener('touchend', handleTouchEnd);
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchend', handleTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', handleTouchEnd, { passive: true });
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mousedown', handleMouseDown);
       window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('dblclick', handleDoubleClick);
       window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchend', handleTouchEnd);
+      window.removeEventListener('touchcancel', handleTouchEnd);
     };
   }, []);
 
   return (
-    <div className="w-full h-full relative select-none">
+    <div className="w-full h-full relative select-none pointer-events-none">
       <Canvas
         camera={{ position: [0, 0, 4.6], fov: 38 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
+        style={{ pointerEvents: 'none' }}
       >
         <ambientLight intensity={0.95} />
         <directionalLight position={[4, 7, 6]} intensity={2.2} color="#ffffff" />
@@ -1132,6 +1223,7 @@ export default function RoboticArmCanvas({
           mouseScreenRef={mouseScreenRef}
           isMouseDownRef={isMouseDownRef}
           gripToggleRef={gripToggleRef}
+          isTouchModeRef={isTouchModeRef}
           resetBlockTriggerRef={resetBlockTriggerRef}
           scrollOpenRef={scrollOpenRef}
           telemetryCallbackRef={telemetryCallbackRef}

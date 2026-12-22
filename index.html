@@ -14,40 +14,12 @@
     <meta name="author" content="Matthew Chong" />
     <meta name="keywords" content="Matthew Chong, Robotics, AI, Data Science, HKPolyU, Three.js, React, Google Workspace, Gemini AI, Embedded Systems" />
     <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#050506" />
     <link rel="canonical" href="https://matthewchongg.github.io/" />
 
-    <!-- Favicon -->
+    <!-- Favicon (upgraded to circular-masked PNG in src/main.tsx without inline scripts) -->
     <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      // Circular-masked PNG favicon via 2D Canvas for universal circular browser tab rendering
-      window.addEventListener('DOMContentLoaded', function() {
-        try {
-          var img = new Image();
-          img.crossOrigin = 'anonymous';
-          img.onload = function() {
-            var canvas = document.createElement('canvas');
-            canvas.width = 64;
-            canvas.height = 64;
-            var ctx = canvas.getContext('2d');
-            if (!ctx) return;
-            ctx.beginPath();
-            ctx.arc(32, 32, 32, 0, Math.PI * 2);
-            ctx.closePath();
-            ctx.clip();
-            ctx.drawImage(img, 0, 0, 64, 64);
-            var link = document.getElementById('dynamic-favicon');
-            if (link) {
-              link.type = 'image/png';
-              link.href = canvas.toDataURL('image/png');
-            }
-          };
-          img.src = '/profile-icon.jpg';
-        } catch (e) {
-          // Graceful fallback to SVG favicon
-        }
-      });
-    </script>
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
@@ -77,7 +49,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#050506] text-white antialiased selection:bg-white selection:text-black overflow-x-hidden">
+  <body class="bg-[#050506] text-white antialiased selection:bg-white selection:text-black overflow-x-clip">
     <!-- Semantic Noscript Fallback for Search Crawlers and JavaScript-Disabled Environments -->
     <noscript>
       <div style="padding: 2.5rem; max-width: 800px; margin: 0 auto; font-family: sans-serif; line-height: 1.6; color: #fff; background: #050506;">
@@ -92,14 +64,14 @@
           <li>
             <strong>GA-01: LoopDay</strong> — Automated Google Workspace Add-on using Gemini AI to extract coursework deadlines and class updates from Gmail directly into Google Calendar.
             <br />
-            <a href="https://matthewchongg.github.io/loopday/" style="color: #60a5fa;">Live Add-on</a> | 
-            <a href="https://github.com/matthewchongg/loopday" style="color: #60a5fa;">GitHub Repository</a>
+            <a href="https://matthewchongg.github.io/loopday/" rel="noopener noreferrer" style="color: #60a5fa;">Live Add-on</a> | 
+            <a href="https://github.com/matthewchongg/loopday" rel="noopener noreferrer" style="color: #60a5fa;">GitHub Repository</a>
           </li>
           <li style="margin-top: 1rem;">
             <strong>GR-01: Friendly-Feud</strong> — Real-time multiplayer trivia arena featuring flip-boards, millisecond-accurate buzzer lockout arbitration, and host control deck.
             <br />
-            <a href="https://matthewchongg.github.io/friendly-feud/" style="color: #60a5fa;">Live Arena</a> | 
-            <a href="https://github.com/matthewchongg/friendly-feud" style="color: #60a5fa;">GitHub Repository</a>
+            <a href="https://matthewchongg.github.io/friendly-feud/" rel="noopener noreferrer" style="color: #60a5fa;">Live Arena</a> | 
+            <a href="https://github.com/matthewchongg/friendly-feud" rel="noopener noreferrer" style="color: #60a5fa;">GitHub Repository</a>
           </li>
           <li style="margin-top: 1rem;">
             <strong>WIP-03: 6-DOF Inverse Kinematics &amp; Edge Controller</strong> — Closed-loop robotic actuator firmware and real-time spatial trajectory planner bridging Python ML inference with CAN-bus servo nodes.
@@ -113,8 +85,8 @@
 
         <h2>Contact &amp; Uplink</h2>
         <p>Email: <a href="mailto:matthew.chong.dev@gmail.com" style="color: #60a5fa;">matthew.chong.dev@gmail.com</a></p>
-        <p>GitHub: <a href="https://github.com/matthewchongg" style="color: #60a5fa;">github.com/matthewchongg</a></p>
-        <p>LinkedIn: <a href="https://linkedin.com/in/matthewchongg" style="color: #60a5fa;">linkedin.com/in/matthewchongg</a></p>
+        <p>GitHub: <a href="https://github.com/matthewchongg" rel="noopener noreferrer" style="color: #60a5fa;">github.com/matthewchongg</a></p>
+        <p>LinkedIn: In Progress</p>
       </div>
     </noscript>
 

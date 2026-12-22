@@ -218,160 +218,44 @@
           githubUrl: 'https://github.com/matthewchongg/friendly-feud',
         },
         {
-          id: 'wip-kinematics',
+          id: 'wip-01',
           index: '03',
-          code: 'WIP-03',
+          code: 'WIP-01',
           title: 'Work in Progress',
-          subtitle: '6-DOF Inverse Kinematics & Edge Servo Controller',
+          subtitle: 'Under Active Development',
           status: 'WORK IN PROGRESS',
           isWip: true,
-          category: 'Embedded Robotics & Physical AI Control',
+          isTemplate: true,
+          category: 'Autonomous Systems & Intelligent Hardware',
           shortDescription:
-            'Work in Progress — Closed-loop robotic actuator firmware and real-time spatial trajectory planner bridging Python ML inference with embedded CAN-bus servo nodes.',
+            'Currently under active development in the laboratory. Click to inspect current build phase and progress.',
           fullDescription:
-            'Currently under active hardware-in-the-loop (HIL) validation at HKPolyU. This system couples a lightweight vision-language spatial target estimator with a damped least-squares inverse kinematics solver, streaming real-time torque and angle setpoints to brushless actuator modules.',
-          metrics: [
-            { label: 'CONTROL LOOP', value: '500 Hz' },
-            { label: 'DOF TARGET', value: '6-Axis' },
-            { label: 'PHASE', value: 'HIL Testing' },
-          ],
-          techStack: ['Python', 'C++', 'PyTorch', 'ROS 2', 'Three.js', 'CAN-Bus'],
-          highlights: [
-            'Damped Least-Squares (DLS) Jacobian solver with singularity avoidance and joint-limit clamping.',
-            'Browser-based WebGL digital twin for real-time telemetry visualization and trajectory replay.',
-            'Hardware torque profiling and thermal derating heuristics for continuous autonomous operation.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
+            'This module is currently in development. New hardware, firmware, and software specifications will be published upon validation.',
+          metrics: [],
+          techStack: ['Hardware', 'Robotics', 'Firmware'],
+          highlights: [],
+          repoUrl: '',
+          githubUrl: '',
         },
         {
-          id: 'wip-telemetry',
+          id: 'wip-02',
           index: '04',
-          code: 'WIP-04',
+          code: 'WIP-02',
           title: 'Work in Progress',
-          subtitle: 'Autonomous Sensor Fusion & Anomaly Pipeline',
+          subtitle: 'Under Active Development',
           status: 'WORK IN PROGRESS',
           isWip: true,
-          category: 'Data Science & Autonomous Systems Telemetry',
+          isTemplate: true,
+          category: 'Data Science & Applied Machine Learning',
           shortDescription:
-            'Work in Progress — High-throughput multivariate sensor fusion engine for detecting mechanical vibration and thermal anomalies in autonomous hardware rigs.',
+            'Currently under active development in the laboratory. Click to inspect current build phase and progress.',
           fullDescription:
-            'An ongoing Data Science & AI research module focused on real-time time-series anomaly detection for physical hardware. Ingests high-frequency IMU, current-sense, and thermal telemetry streams to predict actuator wear and mechanical drift before failure occurs.',
-          metrics: [
-            { label: 'THROUGHPUT', value: '12.5k msg/s' },
-            { label: 'INFERENCE', value: 'Quantized INT8' },
-            { label: 'PHASE', value: 'Model Training' },
-          ],
-          techStack: ['Python', 'SQL', 'FastAPI', 'PyTorch', 'Time-Series', 'Docker'],
-          highlights: [
-            'Unsupervised reconstruction-error scoring across 18 concurrent hardware telemetry channels.',
-            'Zero-copy ring-buffer ingestion pipeline tailored for edge compute modules.',
-            'Interactive monochromatic diagnostic dashboard with spectral density heatmaps.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
-        },
-        {
-          id: 'wip-vla-policy',
-          index: '05',
-          code: 'WIP-05',
-          title: 'Template Module',
-          subtitle: 'Vision-Language Robotic Manipulation Policy',
-          status: 'TEMPLATE // WIP',
-          isWip: true,
-          category: 'Embodied AI & Spatial Affordance Learning',
-          shortDescription:
-            'Template Module — Multimodal spatial affordance policy mapping RGB-D camera streams directly to 6-DOF end-effector grasp trajectories.',
-          fullDescription:
-            'Reserved hardware/AI architecture template for upcoming embodied manipulation research. Evaluates quantized vision-language action tokens for zero-shot tabletop object grasping and obstacle-aware motion planning.',
-          metrics: [
-            { label: 'LATENCY', value: '18.5 ms' },
-            { label: 'BACKBONE', value: 'VLA-Tiny' },
-            { label: 'PHASE', value: 'Sim2Real' },
-          ],
-          techStack: ['Python', 'PyTorch', 'OpenCV', 'CUDA', 'ONNX Runtime', 'ROS 2'],
-          highlights: [
-            'Keypoint-guided grasp affordance heatmaps projected onto 3D point clouds.',
-            'Closed-loop visual servoing for dynamic target re-acquisition.',
-            'Sim-to-real domain randomization pipeline for metallic and deformable objects.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
-        },
-        {
-          id: 'wip-stm32-pcb',
-          index: '06',
-          code: 'WIP-06',
-          title: 'Template Module',
-          subtitle: 'Custom STM32 Actuator & Power Distribution PCB',
-          status: 'TEMPLATE // WIP',
-          isWip: true,
-          category: 'Embedded Hardware & Mixed-Signal PCB Design',
-          shortDescription:
-            'Template Module — 4-layer field-oriented control (FOC) motor driver and telemetry carrier board with isolated CAN-FD transceiver bus.',
-          fullDescription:
-            'Reserved embedded hardware template for a custom 4-layer actuator controller PCB. Integrates an STM32G4 microcontroller, high-side current shunt amplifiers, magnetic encoder SPI interface, and daisy-chained XT30 power bus.',
-          metrics: [
-            { label: 'BUS RATE', value: '5 Mbps CAN-FD' },
-            { label: 'FOC LOOP', value: '25 kHz' },
-            { label: 'PHASE', value: 'Schematic' },
-          ],
-          techStack: ['C', 'STM32 HAL', 'KiCad', 'CAN-FD', 'FreeRTOS', 'FOC'],
-          highlights: [
-            '4-layer impedance-controlled layout with separated analog sense and power ground planes.',
-            'Real-time phase current reconstruction and over-temperature hardware interlocks.',
-            'Daisy-chained bus topology minimizing harness clutter inside robotic limbs.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
-        },
-        {
-          id: 'wip-swarm-mesh',
-          index: '07',
-          code: 'WIP-07',
-          title: 'Template Module',
-          subtitle: 'Distributed Multi-Agent Swarm Telemetry Mesh',
-          status: 'TEMPLATE // WIP',
-          isWip: true,
-          category: 'Distributed Systems & Autonomous Coordination',
-          shortDescription:
-            'Template Module — Decentralized peer-to-peer state estimation and task allocation protocol for cooperative autonomous mobile nodes.',
-          fullDescription:
-            'Reserved software architecture template for multi-agent coordination. Uses consensus-based state estimation and lightweight UDP multicast heartbeats to synchronize spatial maps across heterogeneous robotic nodes.',
-          metrics: [
-            { label: 'NODES', value: 'Up to 16' },
-            { label: 'SYNC JITTER', value: '< 4.0 ms' },
-            { label: 'PHASE', value: 'Architecture' },
-          ],
-          techStack: ['Rust', 'TypeScript', 'WebSockets', 'WebGL', 'Docker', 'Protobuf'],
-          highlights: [
-            'Lock-free ring buffer telemetry aggregation with automatic peer discovery.',
-            'Conflict-free replicated task auctioning under packet loss conditions.',
-            'Real-time 3D browser command deck for multi-node trajectory inspection.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
-        },
-        {
-          id: 'wip-edge-forecast',
-          index: '08',
-          code: 'WIP-08',
-          title: 'Template Module',
-          subtitle: 'Neural Time-Series Forecasting & Edge Pipeline',
-          status: 'TEMPLATE // WIP',
-          isWip: true,
-          category: 'Data Science & Predictive Telemetry Analytics',
-          shortDescription:
-            'Template Module — Low-overhead temporal convolution and attention pipeline for forecasting multi-horizon system load and sensor drift.',
-          fullDescription:
-            'Reserved Data Science & AI project slot for streaming predictive analytics. Combines reversible instance normalization with patched temporal attention to forecast multi-channel sensor trajectories in real time.',
-          metrics: [
-            { label: 'HORIZON', value: '512 Steps' },
-            { label: 'MEMORY', value: '< 45 MB' },
-            { label: 'PHASE', value: 'Benchmarking' },
-          ],
-          techStack: ['Python', 'PyTorch', 'NumPy', 'Pandas', 'FastAPI', 'TypeScript'],
-          highlights: [
-            'Streaming sliding-window inference with online drift calibration.',
-            'Automated feature importance attribution across correlated telemetry channels.',
-            'Exportable ONNX graph for deployment on resource-constrained edge nodes.',
-          ],
-          repoUrl: 'https://github.com/matthewchongg',
+            'This module is currently in development. New hardware, firmware, and software specifications will be published upon validation.',
+          metrics: [],
+          techStack: ['Machine Learning', 'Data Science', 'Python'],
+          highlights: [],
+          repoUrl: '',
+          githubUrl: '',
         },
       ];
 
@@ -1441,6 +1325,167 @@
         );
       }
 
+            function RoboticArmConveyorAnimation() {
+        return (
+          <div className="relative w-full max-w-md h-56 flex items-center justify-center select-none overflow-hidden rounded-xl bg-[#09090c] border border-white/10 shadow-inner">
+            <div className="absolute inset-0 hardware-subgrid-bg opacity-30 pointer-events-none" />
+            <svg
+              viewBox="0 0 460 220"
+              className="w-full h-full filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]"
+            >
+              <defs>
+                <linearGradient id="conveyorMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#18181b" />
+                  <stop offset="50%" stopColor="#27272a" />
+                  <stop offset="100%" stopColor="#18181b" />
+                </linearGradient>
+                <linearGradient id="armMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#e4e4e7" />
+                  <stop offset="50%" stopColor="#a1a1aa" />
+                  <stop offset="100%" stopColor="#52525b" />
+                </linearGradient>
+                <linearGradient id="cubeGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#38bdf8" />
+                  <stop offset="100%" stopColor="#0284c7" />
+                </linearGradient>
+
+                <style>{`
+                  @keyframes conveyBelt {
+                    0% { stroke-dashoffset: 0; }
+                    100% { stroke-dashoffset: -32; }
+                  }
+                  @keyframes rollerSpin {
+                    0% { transform: rotate(0deg); }
+                    100% { transform: rotate(360deg); }
+                  }
+                  @keyframes armCycle {
+                    0%, 100% { transform: translate(110px, 95px) rotate(-18deg); }
+                    20% { transform: translate(110px, 118px) rotate(-8deg); }
+                    35% { transform: translate(130px, 80px) rotate(5deg); }
+                    55% { transform: translate(220px, 80px) rotate(15deg); }
+                    70% { transform: translate(220px, 112px) rotate(0deg); }
+                    85% { transform: translate(220px, 85px) rotate(-5deg); }
+                  }
+                  @keyframes clawGrip {
+                    0%, 15% { transform: scaleX(1.3); }
+                    22%, 68% { transform: scaleX(0.85); }
+                    74%, 100% { transform: scaleX(1.3); }
+                  }
+                  @keyframes pickedCube {
+                    0%, 18% { opacity: 0; transform: translate(110px, 128px); }
+                    22%, 68% { opacity: 1; transform: translate(110px, 128px); }
+                    72% { opacity: 1; transform: translate(220px, 124px); }
+                    76%, 100% { opacity: 0; transform: translate(220px, 124px); }
+                  }
+                  @keyframes beltCube {
+                    0%, 68% { opacity: 0; transform: translate(220px, 126px); }
+                    72% { opacity: 1; transform: translate(220px, 126px); }
+                    98% { opacity: 1; transform: translate(380px, 126px); }
+                    100% { opacity: 0; transform: translate(385px, 134px); }
+                  }
+                  @keyframes hopperCube {
+                    0%, 20% { opacity: 1; transform: translate(110px, 128px); }
+                    21%, 85% { opacity: 0; transform: translate(110px, 128px); }
+                    92%, 100% { opacity: 1; transform: translate(110px, 128px); }
+                  }
+                `}</style>
+              </defs>
+
+              <line x1="20" y1="185" x2="440" y2="185" stroke="#27272a" strokeWidth="2" />
+              <line x1="20" y1="187" x2="440" y2="187" stroke="#3f3f46" strokeWidth="1" strokeDasharray="6,6" />
+
+              <g id="feeder-station">
+                <rect x="80" y="140" width="60" height="45" rx="3" fill="#18181b" stroke="#3f3f46" strokeWidth="1.5" />
+                <line x1="90" y1="148" x2="130" y2="148" stroke="#52525b" strokeWidth="2" />
+                <circle cx="110" cy="162" r="3" fill="#22d3ee" />
+                <rect
+                  x="-10"
+                  y="-10"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  fill="url(#cubeGlow)"
+                  stroke="#7dd3fc"
+                  strokeWidth="1.2"
+                  style={{ animation: 'hopperCube 4s cubic-bezier(0.4, 0, 0.2, 1) infinite' }}
+                />
+              </g>
+
+              <g id="conveyor-assembly" transform="translate(190, 142)">
+                <rect x="20" y="24" width="8" height="20" fill="#27272a" stroke="#3f3f46" strokeWidth="1" />
+                <rect x="180" y="24" width="8" height="20" fill="#27272a" stroke="#3f3f46" strokeWidth="1" />
+                <rect x="0" y="2" width="210" height="22" rx="11" fill="url(#conveyorMetal)" stroke="#52525b" strokeWidth="1.5" />
+
+                {[12, 60, 110, 160, 198].map((rx, idx) => (
+                  <g key={idx} style={{ transformOrigin: `${rx}px 13px`, animation: 'rollerSpin 2s linear infinite' }}>
+                    <circle cx={rx} cy="13" r="8" fill="#18181b" stroke="#71717a" strokeWidth="1" />
+                    <line x1={rx - 6} y1="13" x2={rx + 6} y2="13" stroke="#a1a1aa" strokeWidth="1" />
+                    <line x1={rx} y1="7" x2={rx} y2="19" stroke="#a1a1aa" strokeWidth="1" />
+                  </g>
+                ))}
+
+                <line
+                  x1="12"
+                  y1="3"
+                  x2="198"
+                  y2="3"
+                  stroke="#38bdf8"
+                  strokeWidth="2.5"
+                  strokeDasharray="6,6"
+                  style={{ animation: 'conveyBelt 0.8s linear infinite' }}
+                />
+              </g>
+
+              <rect
+                x="-10"
+                y="-10"
+                width="20"
+                height="20"
+                rx="3"
+                fill="url(#cubeGlow)"
+                stroke="#7dd3fc"
+                strokeWidth="1.2"
+                style={{ animation: 'beltCube 4s cubic-bezier(0.2, 0, 0.2, 1) infinite' }}
+              />
+
+              <g id="gantry-base">
+                <rect x="120" y="10" width="160" height="8" rx="2" fill="#27272a" stroke="#52525b" strokeWidth="1" />
+                <rect x="180" y="18" width="40" height="12" rx="3" fill="#18181b" stroke="#71717a" strokeWidth="1.5" />
+                <circle cx="200" cy="24" r="3.5" fill="#22d3ee" />
+              </g>
+
+              <g style={{ transformOrigin: '200px 30px' }}>
+                <line x1="200" y1="30" x2="190" y2="70" stroke="url(#armMetal)" strokeWidth="6" strokeLinecap="round" />
+                <circle cx="200" cy="30" r="5" fill="#3f3f46" stroke="#a1a1aa" strokeWidth="1.5" />
+                <circle cx="190" cy="70" r="4.5" fill="#3f3f46" stroke="#a1a1aa" strokeWidth="1.5" />
+              </g>
+
+              <g style={{ animation: 'armCycle 4s cubic-bezier(0.4, 0, 0.2, 1) infinite' }}>
+                <line x1="0" y1="-26" x2="0" y2="0" stroke="url(#armMetal)" strokeWidth="4.5" strokeLinecap="round" />
+                <circle cx="0" cy="0" r="4" fill="#18181b" stroke="#38bdf8" strokeWidth="1.5" />
+
+                <g style={{ transformOrigin: '0px 0px', animation: 'clawGrip 4s ease-in-out infinite' }}>
+                  <path d="M-2,2 L-8,10 L-6,18 L-2,16 L-4,10 Z" fill="#e4e4e7" stroke="#71717a" strokeWidth="0.8" />
+                  <path d="M2,2 L8,10 L6,18 L2,16 L4,10 Z" fill="#e4e4e7" stroke="#71717a" strokeWidth="0.8" />
+                </g>
+
+                <rect
+                  x="-10"
+                  y="6"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  fill="url(#cubeGlow)"
+                  stroke="#7dd3fc"
+                  strokeWidth="1.2"
+                  style={{ animation: 'pickedCube 4s cubic-bezier(0.4, 0, 0.2, 1) infinite' }}
+                />
+              </g>
+            </svg>
+          </div>
+        );
+      }
+
       function ProjectCard({
         project,
         index,
@@ -1599,17 +1644,17 @@
                         </div>
                       )}
 
-                      {project.isWip && (
-                        <div className="flex flex-col items-center gap-1.5 font-mono text-center px-4">
-                          <div className="flex items-center gap-1.5 text-[10px] text-zinc-300 border border-white/20 px-2.5 py-1 rounded-full bg-white/[0.04]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                            <span>WORK IN PROGRESS</span>
-                          </div>
-                          <span className="text-[10px] text-zinc-500 tracking-wider">
-                            {project.code} // LAB PROTOTYPE
-                          </span>
-                        </div>
-                      )}
+                      {project.isTemplate && (
+                  <div className="flex flex-col items-center gap-2 text-center px-4">
+                    <div className="flex items-center gap-2 text-xs text-cyan-300 border border-cyan-500/30 px-3 py-1 rounded-full bg-cyan-950/30">
+                      <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                      <span className="font-medium tracking-wide">WORK IN PROGRESS</span>
+                    </div>
+                    <span className="text-[11px] text-zinc-400">
+                      Under Active Development
+                    </span>
+                  </div>
+                )}
                     </div>
 
                     <div>
@@ -1666,7 +1711,7 @@
                     </div>
 
                     <span className="inline-flex items-center gap-1 font-mono text-[11px] text-white font-medium flex-shrink-0 whitespace-nowrap group-hover:translate-x-0.5 transition-transform">
-                      <span>GRAB MODULE</span>
+                      <span>{project.isTemplate ? 'VIEW STATUS' : 'EXPLORE'}</span>
                       <ArrowUpRightIcon className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -1723,7 +1768,7 @@
         const [hoveredProject, setHoveredProject] = useState(null);
         const [hoveredSlotIndex, setHoveredSlotIndex] = useState(null);
         const [selectedProject, setSelectedProject] = useState(null);
-        const [startIndex, setStartIndex] = useState(0);
+        const [startIndex, setStartIndex] = useState(TOTAL_ITEMS);
         const [visibleCount, setVisibleCount] = useState(4);
         const [isJumping, setIsJumping] = useState(false);
         const lastInteractionRef = useRef(0);
@@ -1748,12 +1793,23 @@
           return () => window.removeEventListener('resize', updateVisibleCount);
         }, []);
 
-        // When smoothly sliding into the cloned cards at index TOTAL_ITEMS, silently jump back to index 0
+        // Seamless wrapping normalizer: silently resets position into middle set after smooth transition settles
         useEffect(() => {
-          if (startIndex >= TOTAL_ITEMS) {
+          if (startIndex >= TOTAL_ITEMS * 2) {
             const resetTimer = setTimeout(() => {
               setIsJumping(true);
-              setStartIndex(0);
+              setStartIndex((prev) => prev - TOTAL_ITEMS);
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  setIsJumping(false);
+                });
+              });
+            }, 550);
+            return () => clearTimeout(resetTimer);
+          } else if (startIndex < TOTAL_ITEMS) {
+            const resetTimer = setTimeout(() => {
+              setIsJumping(true);
+              setStartIndex((prev) => prev + TOTAL_ITEMS);
               requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
                   setIsJumping(false);
@@ -1776,7 +1832,7 @@
             setHoveredProject(null);
             setHoveredSlotIndex(null);
             setStartIndex((prev) => prev + 1);
-          }, 3200);
+          }, 8000);
 
           return () => window.clearInterval(intervalId);
         }, [selectedProject, TOTAL_ITEMS]);
@@ -1785,18 +1841,7 @@
           recordInteraction();
           setHoveredProject(null);
           setHoveredSlotIndex(null);
-          if (startIndex === 0) {
-            setIsJumping(true);
-            setStartIndex(TOTAL_ITEMS);
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                setIsJumping(false);
-                setStartIndex(TOTAL_ITEMS - 1);
-              });
-            });
-          } else {
-            setStartIndex((prev) => prev - 1);
-          }
+          setStartIndex((prev) => prev - 1);
         };
 
         const handlePanRight = () => {
@@ -1956,7 +2001,7 @@
         ).padStart(2, '0');
         const totalLabel = String(TOTAL_ITEMS).padStart(2, '0');
 
-        const displayList = [...PROJECTS_DATA, ...PROJECTS_DATA.slice(0, visibleCount)];
+        const displayList = [...PROJECTS_DATA, ...PROJECTS_DATA, ...PROJECTS_DATA];
 
         const handleFormSubmit = (e) => {
           e.preventDefault();
@@ -2152,11 +2197,6 @@
                     }}
                     className="lg:col-span-6 space-y-5 pointer-events-auto select-none"
                   >
-                    <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded border border-white/15 bg-[#101014] font-mono text-xs text-zinc-300">
-                      <span className="text-zinc-500">.01 //</span>
-                      <span>ABOUT ME</span>
-                    </div>
-
                     <h1 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
                       Hi, I&apos;m Matthew.
                     </h1>
@@ -2165,16 +2205,7 @@
                       I&apos;m currently a college student pursuing Data Science and Artificial Intelligence at the HK Polytechnic University. I enjoy the process of building intelligent hardware, autonomous systems, and various software architectures.
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                      <a
-                        href="#projects"
-                        className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white text-black font-medium text-sm hover:bg-zinc-200 transition-all shadow-[0_0_25px_rgba(255,255,255,0.2)]"
-                      >
-                        <RoboticClawIcon className="w-4 h-4" />
-                        <span>Explore Projects</span>
-                      </a>
-                    </div>
-                  </motion.div>
+                    </motion.div>
                 </div>
 
                 <motion.div
@@ -2182,7 +2213,7 @@
                   className="pb-6 flex flex-col items-center gap-1.5 font-mono text-[11px] text-zinc-400 tracking-widest uppercase pointer-events-auto select-none"
                 >
                   <a href="#projects" className="hover:text-white transition-colors flex items-center gap-2">
-                    <span>SCROLL TO PROJECTS DECK</span>
+                    <span>Scroll to Projects</span>
                     <span className="text-white animate-bounce">↓</span>
                   </a>
                 </motion.div>
@@ -2209,23 +2240,16 @@
               <div className="relative z-10 max-w-7xl mx-auto w-full">
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
                   <div className="space-y-2.5">
-                    <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 tracking-widest uppercase">
-                      <span className="text-white font-semibold">.02</span>
-                      <span>// SELECTED SYSTEMS &amp; ARCHITECTURES</span>
-                    </div>
                     <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-                      Engineered Modules
+                      Personal Projects
                     </h2>
-                    <p className="text-zinc-400 text-sm sm:text-base max-w-xl">
-                      Hover any card to extend the robotic gripper over the module. Use the left and right arrows to pan through all engineered and template modules.
+                    <p className="text-zinc-400 text-sm sm:text-base max-w-xl leading-relaxed">
+                      These are some of the projects I have worked on and am currently working on. Hover over any card to learn more about it!
                     </p>
                   </div>
 
                   {/* Top-Right Horizontal Pan Controls & Module Index Counter */}
                   <div className="flex items-center gap-3 self-start md:self-end">
-                    <div className="font-mono text-xs text-zinc-400 px-3 py-2 rounded-lg bg-[#101014] border border-white/10 tracking-wider">
-                      MODULES <span className="text-white font-semibold">{startLabel}–{endLabel}</span> // {totalLabel}
-                    </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -2395,6 +2419,21 @@
                       </div>
 
                       <div className="p-6 sm:p-8 space-y-6 max-h-[76vh] overflow-y-auto">
+                      {selectedProject.isTemplate ? (
+                        <div className="py-6 flex flex-col items-center justify-center space-y-6">
+                          <RoboticArmConveyorAnimation />
+                          <div className="flex flex-col items-center gap-2 pt-2">
+                            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 text-cyan-300 font-mono text-xs shadow-[0_0_20px_rgba(34,211,238,0.15)]">
+                              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                              <span className="tracking-wider uppercase font-semibold">Work in Progress</span>
+                            </div>
+                            <p className="text-zinc-400 text-xs sm:text-sm text-center max-w-sm mt-1 leading-relaxed">
+                              This project is currently under active development in the laboratory. Full specifications, live demos, and documentation will be published upon release.
+                            </p>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div>
                             <motion.h2
@@ -2500,7 +2539,9 @@
                             </a>
                           </div>
                         </div>
-                      </div>
+                      
+                        </>
+                      )}</div>
                     </motion.div>
                   </motion.div>
                 )}
@@ -2516,12 +2557,8 @@
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                   <div className="lg:col-span-5 space-y-8">
                     <div className="space-y-3">
-                      <div className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400 tracking-widest uppercase">
-                        <span className="text-white font-semibold">.03</span>
-                        <span>// COMM_LINK &amp; TRANSMISSION</span>
-                      </div>
                       <h2 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-white">
-                        Initiate Uplink
+                        Contact Me!
                       </h2>
                       <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
                         Open for collaborations in intelligent hardware, robotics firmware, autonomous systems, and Data Science &amp; AI research at HKPolyU.
