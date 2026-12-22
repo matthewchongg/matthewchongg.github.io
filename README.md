@@ -1,7 +1,7 @@
 # Matthew Chong — Personal Portfolio
 
 <p>
-  <a href="https://matthewchongg.github.io"><strong>matthewchongg.github.io ↗</strong></a>
+  <a href="https://matthewchongg.github.io"><strong>matthewchongg.github.io →</strong></a>
 </p>
 
 [![Deploy to GitHub Pages](https://github.com/matthewchongg/matthewchongg.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/matthewchongg/matthewchongg.github.io/actions/workflows/deploy.yml)
