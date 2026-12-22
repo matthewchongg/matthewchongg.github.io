@@ -279,6 +279,7 @@ export default function ProjectCard({
   project,
   index,
   slotIndex = index,
+  visibleCount = 3,
   isVisibleSlot = true,
   isHovered,
   onHoverStart,
@@ -321,8 +322,12 @@ export default function ProjectCard({
     mouseY.set(ny);
   };
 
-  const clampedSlot = Math.min(Math.max(slotIndex, -1), 4);
-  const perspectiveRotateY = (clampedSlot - 1.5) * -8;
+  const centerSlot = (Math.max(1, visibleCount) - 1) / 2;
+  const clampedSlot = Math.min(Math.max(slotIndex, -1), visibleCount);
+  const perspectiveRotateY =
+    visibleCount <= 1
+      ? 0
+      : Math.max(-14, Math.min(14, (clampedSlot - centerSlot) * -6));
 
   return (
     <motion.div
@@ -387,7 +392,7 @@ export default function ProjectCard({
               {/* Clean Card Status Row without Techy Labels */}
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="text-xs text-zinc-300 font-medium">
-                  {project.isTemplate ? 'Project Template' : project.title}
+                  {project.isTemplate ? project.code : project.title}
                 </span>
                 <span
                   className={`text-[10px] px-2 py-0.5 rounded border uppercase tracking-wider font-mono ${

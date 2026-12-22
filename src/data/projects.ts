@@ -1,5 +1,30 @@
 import { Project } from '../types';
 
+export function createWipProject(wipNumber: number, indexNumber: number): Project {
+  const paddedWip = String(wipNumber).padStart(2, '0');
+  const paddedIndex = String(indexNumber).padStart(2, '0');
+  return {
+    id: `wip-${paddedWip}`,
+    index: paddedIndex,
+    code: `WIP-${paddedWip}`,
+    title: 'Work in Progress',
+    subtitle: 'Under Active Development',
+    status: 'WORK IN PROGRESS',
+    isWip: true,
+    isTemplate: true,
+    category: 'Autonomous Systems & Intelligent Hardware',
+    shortDescription:
+      'Currently under active development in the laboratory. Click to inspect current build phase and progress.',
+    fullDescription:
+      'This module is currently in development. New hardware, firmware, and software specifications will be published upon validation.',
+    metrics: [],
+    techStack: ['Hardware', 'Robotics', 'Firmware'],
+    highlights: [],
+    repoUrl: '',
+    githubUrl: '',
+  };
+}
+
 export const PROJECTS_DATA: Project[] = [
   {
     id: 'loopday',

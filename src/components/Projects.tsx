@@ -1,12 +1,21 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { PROJECTS_DATA } from '../data/projects';
+import { PROJECTS_DATA, createWipProject } from '../data/projects';
 import { Project } from '../types';
 import ProjectCard from './ProjectCard';
 import ProjectModal from './ProjectModal';
 
-const CARD_STEP_PX = 305; // 285px card width + 20px gap
-const TOTAL_ITEMS = PROJECTS_DATA.length; // 3
+const CARD_WIDTH_PX = 285;
+const CARD_GAP_PX = 20;
+const CARD_STEP_PX = CARD_WIDTH_PX + CARD_GAP_PX; // 305px
+const MAX_VISIBLE_CARDS = 6;
+
+function computeVisibleSlots(viewportWidth: number): number {
+  const horizontalPadding = viewportWidth >= 640 ? 64 : 40;
+  const usableWidth = Math.max(CARD_WIDTH_PX, viewportWidth - horizontalPadding);
+  const fitCount = Math.floor((usableWidth + CARD_GAP_PX) / CARD_STEP_PX);
+  return Math.max(1, Math.min(MAX_VISIBLE_CARDS, fitCount));
+}
 
 interface ProjectsProps {
   onActiveCardChange?: (project: Project | null) => void;
@@ -20,15 +29,51 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
   const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
   const [hoveredSlotIndex, setHoveredSlotIndex] = useState<number | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [visibleCount, setVisibleCount] = useState(TOTAL_ITEMS);
+  const [visibleCount, setVisibleCount] = useState<number>(() =>
+    typeof window !== 'undefined' ? computeVisibleSlots(window.innerWidth) : 3
+  );
   const [isSectionActive, setIsSectionActive] = useState(false);
 
-  // Triple-buffered display list for seamless infinite loop without snapping:
-  // [0..3: buffer left] [4..7: active middle set] [8..11: buffer right]
-  const [startIndex, setStartIndex] = useState(TOTAL_ITEMS);
+  // Fill larger screens dynamically: show real cards first, and pad with WIP slots
+  // only when there are fewer total cards than fit across the current viewport.
+  const effectiveProjects = useMemo<Project[]>(() => {
+    const extraWipNeeded = Math.max(0, visibleCount - PROJECTS_DATA.length);
+    if (extraWipNeeded === 0) return PROJECTS_DATA;
+
+    const existingWipCount = PROJECTS_DATA.filter((p) => p.isWip).length;
+    const extraWips: Project[] = [];
+    for (let i = 1; i <= extraWipNeeded; i++) {
+      extraWips.push(
+        createWipProject(existingWipCount + i, PROJECTS_DATA.length + i)
+      );
+    }
+    return [...PROJECTS_DATA, ...extraWips];
+  }, [visibleCount]);
+
+  const totalItems = effectiveProjects.length;
+
+  // Triple-buffered display list for seamless infinite loop without snapping
+  const [startIndex, setStartIndex] = useState(totalItems);
   const [isJumping, setIsJumping] = useState(false);
 
-  const displayList = [...PROJECTS_DATA, ...PROJECTS_DATA, ...PROJECTS_DATA];
+  const displayList = useMemo(
+    () => [...effectiveProjects, ...effectiveProjects, ...effectiveProjects],
+    [effectiveProjects]
+  );
+
+  // Keep startIndex aligned to middle buffer whenever totalItems changes on resize
+  useEffect(() => {
+    setIsJumping(true);
+    setHoveredProject(null);
+    setHoveredSlotIndex(null);
+    setStartIndex(totalItems);
+    const raf1 = requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setIsJumping(false);
+      });
+    });
+    return () => cancelAnimationFrame(raf1);
+  }, [totalItems]);
 
   const recordInteraction = () => {
     lastInteractionRef.current = Date.now();
@@ -54,9 +99,7 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
 
   useEffect(() => {
     const updateVisibleCount = () => {
-      const w = window.innerWidth;
-      const count = w >= 900 ? 3 : w >= 640 ? 2 : 1;
-      setVisibleCount(Math.min(count, TOTAL_ITEMS));
+      setVisibleCount(computeVisibleSlots(window.innerWidth));
     };
     updateVisibleCount();
     window.addEventListener('resize', updateVisibleCount);
@@ -65,10 +108,10 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
 
   // Seamless wrapping normalizer: silently resets position into middle set after smooth transition settles
   useEffect(() => {
-    if (startIndex >= TOTAL_ITEMS * 2) {
+    if (startIndex >= totalItems * 2) {
       const resetTimer = setTimeout(() => {
         setIsJumping(true);
-        setStartIndex((prev) => prev - TOTAL_ITEMS);
+        setStartIndex((prev) => prev - totalItems);
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             setIsJumping(false);
@@ -76,10 +119,10 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
         });
       }, 550);
       return () => clearTimeout(resetTimer);
-    } else if (startIndex < TOTAL_ITEMS) {
+    } else if (startIndex < totalItems) {
       const resetTimer = setTimeout(() => {
         setIsJumping(true);
-        setStartIndex((prev) => prev + TOTAL_ITEMS);
+        setStartIndex((prev) => prev + totalItems);
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             setIsJumping(false);
@@ -88,7 +131,7 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
       }, 550);
       return () => clearTimeout(resetTimer);
     }
-  }, [startIndex]);
+  }, [startIndex, totalItems]);
 
   // Automatic horizontal scrolling (8-second interval, paused for 5 seconds on user interaction)
   useEffect(() => {
@@ -180,10 +223,12 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
   };
 
   const spotlightLeft =
-    hoveredSlotIndex !== null ? `${18 + hoveredSlotIndex * 21}%` : '50%';
+    hoveredSlotIndex !== null
+      ? `${visibleCount <= 1 ? 50 : 12 + (hoveredSlotIndex / (visibleCount - 1)) * 76}%`
+      : '50%';
 
-  const deckWidthPx = visibleCount * 285 + (visibleCount - 1) * 20;
-  const realCurrentIndex = ((startIndex % TOTAL_ITEMS) + TOTAL_ITEMS) % TOTAL_ITEMS;
+  const deckWidthPx = visibleCount * CARD_WIDTH_PX + (visibleCount - 1) * CARD_GAP_PX;
+  const realCurrentIndex = ((startIndex % totalItems) + totalItems) % totalItems;
 
   return (
     <section
@@ -203,9 +248,9 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
       />
       <div className="absolute inset-0 hardware-grid-bg opacity-45 pointer-events-none" />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full">
+      <div className="relative z-10 w-full">
         {/* Section Header + Top Navigation Arrows */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
+        <div className="max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4">
           <div className="space-y-2.5">
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Personal Projects
@@ -269,8 +314,9 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
                   <ProjectCard
                     key={`${project.id}-slot-${index}`}
                     project={project}
-                    index={index % TOTAL_ITEMS}
+                    index={index % totalItems}
                     slotIndex={slotIndex}
+                    visibleCount={visibleCount}
                     isVisibleSlot={isVisibleSlot}
                     isHovered={
                       hoveredProject?.id === project.id &&
@@ -297,15 +343,15 @@ export default function Projects({ onActiveCardChange }: ProjectsProps) {
             ←
           </button>
           <div className="flex items-center gap-1">
-            {PROJECTS_DATA.map((_, idx) => (
+            {effectiveProjects.map((proj, idx) => (
               <button
-                key={idx}
+                key={proj.id}
                 type="button"
                 onClick={() => {
                   recordInteraction();
                   setHoveredProject(null);
                   setHoveredSlotIndex(null);
-                  setStartIndex(TOTAL_ITEMS + idx);
+                  setStartIndex(totalItems + idx);
                 }}
                 aria-label={`Go to project ${idx + 1}`}
                 className="min-w-[36px] min-h-[44px] flex items-center justify-center cursor-pointer group"
